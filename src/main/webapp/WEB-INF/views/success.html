@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thành Công</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: green;
+            text-align: center;
+        }
+        .success-message {
+            background-color: #ccffcc;
+            color: green;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 3px;
+            border: 1px solid #99ff99;
+        }
+        .details {
+            background-color: #f0f0f0;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 3px;
+        }
+        .detail-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            font-weight: bold;
+            display: inline-block;
+            min-width: 120px;
+        }
+        .button-group {
+            text-align: center;
+        }
+        a {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 5px;
+            text-decoration: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .btn-secondary {
+            background-color: #999;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h1>Thành Công!</h1>
+
+    <div class="success-message">
+        Món ăn hôm nay đã được cập nhật thành công
+    </div>
+
+    <div class="details">
+        <div class="detail-item">
+            <span class="detail-label">Tên Món:</span>
+            <span th:text="${dailyDish.name}"></span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Danh Mục:</span>
+            <span th:text="${dailyDish.category}"></span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Hình Ảnh:</span>
+            <span th:text="${fileName}"></span>
+        </div>
+    </div>
+
+    <div class="button-group">
+        <a href="/btth-1.0-SNAPSHOT/daily/form" class="btn-primary">Cập Nhật Món Khác</a>
+        <a href="/" class="btn-secondary">Trang Chủ</a>
+    </div>
+</body>
+</html>
+

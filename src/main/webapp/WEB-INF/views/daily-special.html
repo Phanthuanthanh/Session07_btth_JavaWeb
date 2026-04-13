@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cập nhật Món Đặc Biệt</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .error {
+            background-color: #ffcccc;
+            color: red;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 3px;
+            display: none;
+        }
+        .error.show {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        select,
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .help-text {
+            font-size: 12px;
+            color: #666;
+            margin-top: 3px;
+        }
+        .button-group {
+            margin-top: 20px;
+            text-align: center;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+        }
+        button[type="reset"] {
+            background-color: #ddd;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1>Cập nhật Món Ngon Mỗi Ngày</h1>
+
+    <div class="error" th:if="${error}" th:classappend="show" th:text="${error}"></div>
+
+    <form th:object="${dailyDish}" th:action="@{/daily/save}" method="post" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="name">Tên Món Ăn *</label>
+            <input type="text" id="name" th:field="*{name}" placeholder="Nhập tên món ăn" required>
+            <div class="help-text">Ví dụ: Phở Bò, Cơm Tấm, Bánh Mì...</div>
+        </div>
+
+        <div class="form-group">
+            <label for="category">Danh Mục *</label>
+            <select id="category" th:field="*{category}" required>
+                <option value="">-- Chọn danh mục --</option>
+                <option th:each="cat : ${categories}"
+                        th:value="${cat}"
+                        th:text="${cat}">
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="bannerFile">Hình Ảnh Banner *</label>
+            <input type="file" id="bannerFile" name="bannerFile" accept="image/*" required>
+            <div class="help-text">Định dạng: JPG, PNG, GIF (Tối đa 10MB)</div>
+        </div>
+
+        <div class="button-group">
+            <button type="submit">Lưu Lại</button>
+            <button type="reset">Làm Mới</button>
+        </div>
+    </form>
+</body>
+</html>
+
